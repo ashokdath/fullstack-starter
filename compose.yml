@@ -8,7 +8,7 @@
 services:
 
   proxy:
-    image: nginx:1.29-alpine
+    image: nginx:1.31-alpine
     volumes:
       - ./nginx/gateway.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
@@ -23,7 +23,7 @@ services:
       retries: 5
 
   db:
-    image: postgres:18
+    image: postgres:19
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
       interval: 10s
